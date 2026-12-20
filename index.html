@@ -7,26 +7,27 @@
   <!-- אם JavaScript עובד, הדף מציג חלק אחד בכל פעם. אם לא, כל החלקים מוצגים ברצף -->
   <script>document.documentElement.classList.add('js');</script>
 
-  <!-- TODO: לאשר איות של השם. הוא מופיע גם בתפריט, בכותרת ובפוטר -->
-  <title>Shila Rabin</title>
-  <meta name="description" content="Shila Rabin. Sound artist, musician, writer and DJ based in Jerusalem.">
-  <meta property="og:title" content="Shila Rabin">
+  <!-- TODO: לאשר איות של השם. הוא מופיע בתפריט, בכותרת ובפוטר -->
+  <title>Shilo Rabin</title>
+  <meta name="description" content="Shilo Rabin. Sound artist, musician, writer and DJ based in Jerusalem.">
+  <meta property="og:title" content="Shilo Rabin">
   <meta property="og:description" content="Sound artist, musician, writer and DJ based in Jerusalem.">
   <!-- כשתהיה תמונה לשיתוף: <meta property="og:image" content="images/cover.jpg"> -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     /* ---------- צבעים ומידות. משנים כאן וכל האתר משתנה ---------- */
     :root {
       --bg: #ffffff;
       --text: #111111;
-      --muted: #808080;
-      --accent: #e5301b;     /* אדום, משמש לשם ולמעבר עכבר */
+      --muted: #9a9a9a;      /* הכפתור הפעיל ותיאורים משניים */
+      --accent: #e5301b;     /* אדום: השם ומעבר עכבר */
+      --line: #e2e2e2;
       --gutter: 28px;
-      --side: 240px;         /* רוחב התפריט בצד שמאל */
+      --side: 250px;         /* רוחב התפריט בצד שמאל */
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,12 +35,13 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Karla', system-ui, sans-serif;
+      font-weight: 400;
       font-size: 15px;
-      line-height: 1.7;
+      line-height: 1.55;
     }
 
-    a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    a { color: inherit; text-decoration: none; }
     a:hover { color: var(--accent); }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -56,116 +58,67 @@
       top: 0;
       align-self: start;
       height: 100vh;
-      padding: 28px var(--gutter);
-      display: flex;
-      flex-direction: column;
+      overflow-y: auto;
+      padding: 32px var(--gutter);
     }
     .side .name {
-      font-family: 'Fraunces', serif;
-      font-weight: 600;
-      font-size: 28px;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
+      display: block;
+      font-family: 'Karla', system-ui, sans-serif;
+      font-weight: 400;
+      font-size: 31px;
+      line-height: 1.1;
       color: var(--accent);
-      text-decoration: none;
     }
     .side .name:hover { color: var(--text); }
-
-    /* הכפתורים. כדי להוסיף כפתור: מעתיקים שורת <a> ומשנים את הטקסט ואת ה-href */
-    .side nav {
-      margin-top: 56px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
-    }
-    .side nav a {
-      text-decoration: none;
-      padding: 2px 10px;
-      margin-left: -10px;
-      border: 1px solid transparent;
-    }
-    .side nav a:hover { border-color: var(--text); color: var(--text); }
-    .side nav a.on { background: var(--text); color: var(--bg); }
-
-    .side .small {
-      margin-top: auto;
+    .side .tag {
+      margin-top: 10px;
       color: var(--muted);
       font-size: 13px;
+      line-height: 1.4;
     }
+
+    /* הרשימה. כדי להוסיף פריט: מעתיקים שורת <a> ומשנים את הטקסט ואת ה-href */
+    .side nav { margin-top: 48px; }
+    .side nav a { display: block; padding: 1px 0; }
+    .side nav a.on { color: var(--muted); }   /* הפריט הפעיל נצבע באפור */
+    .side nav .gap { height: 28px; }
 
     /* ---------- אזור התוכן ---------- */
-    main { padding: 28px var(--gutter) 80px; min-width: 0; }
-    .panel { padding-bottom: 56px; }
+    main { padding: 32px var(--gutter) 80px; min-width: 0; }
     .js .panel { display: none; }
     .js .panel.on { display: block; }
-    .panel + .panel { border-top: 1px solid #d9d9d9; padding-top: 40px; }
-    .js .panel + .panel { border-top: none; padding-top: 0; }
+    .panel { max-width: 720px; }
+    .panel + .panel { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 48px; }
+    .js .panel + .panel { border-top: none; margin-top: 0; padding-top: 0; }
 
-    h2.label {
-      font-weight: 400;
-      font-size: 15px;
+    /* ---------- דף הבית: תמונה אחת ---------- */
+    .home-img { margin-top: 40px; }
+    .home-img img { display: block; width: 300px; max-width: 100%; height: auto; }
+
+    /* ---------- עבודה אחת ---------- */
+    .item { margin-bottom: 72px; }
+    .item h2 { font-weight: 500; font-size: 15px; }
+    .item .meta { font-weight: 500; font-size: 15px; }
+    .item .cover { display: block; margin-top: 16px; width: 100%; max-width: 280px; height: auto; }
+    .ph { background: #ececec; width: 280px; max-width: 100%; aspect-ratio: 1 / 1; margin-top: 16px; }
+
+    /* מקום לנגן מוטמע. ראו ההוראות בהערה בתוך כל עבודה */
+    .player {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      padding: 14px 16px;
       color: var(--muted);
-      margin-bottom: 40px;
+      font-size: 13px;
+      max-width: 520px;
     }
+    .player iframe { display: block; width: 100%; border: 0; }
 
-    /* ---------- דף הבית ---------- */
-    .intro { padding-top: 10vh; max-width: 640px; }
-    .intro p {
-      font-family: 'Fraunces', serif;
-      font-weight: 600;
-      font-size: clamp(28px, 4.2vw, 52px);
-      line-height: 1.12;
-      letter-spacing: -0.015em;
-    }
-
-    .ticker {
-      margin-top: 12vh;
-      overflow: hidden;
-      white-space: nowrap;
-      border-top: 1px solid var(--text);
-      border-bottom: 1px solid var(--text);
-      padding: 8px 0;
-    }
-    .ticker span {
-      display: inline-block;
-      padding-left: 100%;
-      animation: scroll 50s linear infinite;
-    }
-    @keyframes scroll { to { transform: translateX(-100%); } }
-    @media (prefers-reduced-motion: reduce) {
-      .ticker span { animation: none; padding-left: 0; }
-    }
-
-    /* ---------- פס תמונות ---------- */
-    .strip {
-      display: flex;
-      gap: 16px;
-      align-items: flex-end;
-      overflow-x: auto;
-      padding: 40px 0 8px;
-    }
-    .strip figure { flex: 0 0 auto; }
-    .strip img { display: block; height: 320px; width: auto; }
-    .ph { background: #ececec; height: 320px; }
-    .strip figcaption { margin-top: 8px; font-size: 12px; color: var(--muted); }
-
-    /* ---------- רשימות (עבודות, מיקסים, רדיו) ---------- */
-    .row {
-      display: grid;
-      grid-template-columns: 70px minmax(140px, 1fr) 1.6fr;
-      gap: 8px 24px;
-      padding: 18px 0;
-      border-top: 1px solid #d9d9d9;
-    }
-    .row:first-of-type { border-top: none; padding-top: 0; }
-    .row .year { color: var(--muted); }
-    .row .title { font-weight: 500; }
-    .row .desc { color: #444; }
+    .item p.desc { margin-top: 16px; max-width: 560px; }
+    .item .more { display: inline-block; margin-top: 10px; text-decoration: underline; text-underline-offset: 3px; }
 
     /* ---------- טקסטים ---------- */
-    .text p { max-width: 640px; margin-bottom: 1.2em; }
-    .contact-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .text p { max-width: 560px; margin-bottom: 1.2em; }
+    .text .links { display: flex; flex-direction: column; margin-top: 8px; }
 
     footer { padding: 0 var(--gutter) 40px; color: var(--muted); font-size: 13px; }
 
@@ -173,18 +126,10 @@
     @media (max-width: 760px) {
       .layout { grid-template-columns: 1fr; }
       .side { position: static; height: auto; padding-bottom: 8px; }
-      .side nav {
-        margin-top: 24px;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      .side nav a { margin-left: 0; border-color: var(--text); }
-      .side .small { display: none; }
-      .intro { padding-top: 4vh; }
-      .row { grid-template-columns: 56px 1fr; }
-      .row .desc { grid-column: 2; }
-      .strip img, .ph { height: 220px; }
+      .side nav { margin-top: 24px; }
+      main { padding-top: 16px; }
+      .home-img { margin-top: 16px; }
+      .ph { width: 100%; }
     }
   </style>
 </head>
@@ -194,119 +139,107 @@
 
   <!-- ===== התפריט בצד שמאל ===== -->
   <aside class="side">
-    <a class="name" href="#home">Shila<br>Rabin</a>
+    <a class="name" href="#home">Shilo<br>Rabin</a>
 
     <nav>
       <a href="#about">About</a>
-      <a href="#works">Works</a>
-      <a href="#mixes">Mixes</a>
+      <a href="#projects">Projects</a>
       <a href="#radio">Radio</a>
+      <a href="#live">Live</a>
       <a href="#contact">Contact</a>
+      <a href="#links">Links</a>
     </nav>
-
-    <div class="small">Jerusalem</div>
   </aside>
 
   <!-- ===== התוכן ===== -->
   <main>
 
-    <!-- דף הבית -->
+    <!-- דף הבית: תמונה אחת. כדי להחליף את המקום השמור בתמונה: ראו ההוראה למטה -->
     <section class="panel" id="home">
-      <div class="intro">
-        <!-- TODO: לנסח במילים שלך -->
-        <p>Sound artist, musician, writer and DJ. Based in Jerusalem.</p>
-      </div>
-
-      <div class="ticker">
-        <span>
-          Musrara Radio · Naomi Weissberg · Musrara Mix · Schwitz · Jerusalem Film Festival · Musrara School of Art · Musrara Radio · Naomi Weissberg · Musrara Mix · Schwitz · Jerusalem Film Festival · Musrara School of Art ·
-        </span>
-      </div>
-
-      <!-- פס תמונות. כדי להחליף מקום שמור בתמונה אמיתית:
-           1. שמים את הקובץ בתיקייה בשם images (שמות באנגלית, בלי רווחים)
-           2. מחליפים את השורה <div class="ph" ...> ב: <img src="images/name.jpg" alt="description">
-           הגובה קבוע, והרוחב מתאים את עצמו לתמונה -->
-      <div class="strip">
-        <figure><div class="ph" style="width: 240px"></div><figcaption>Ger Zar</figcaption></figure>
-        <figure><div class="ph" style="width: 400px"></div><figcaption>Futurama, Hatzer Panther</figcaption></figure>
-        <figure><div class="ph" style="width: 280px"></div><figcaption>Haazanot, Schwitz</figcaption></figure>
-        <figure><div class="ph" style="width: 340px"></div><figcaption>Musrara Radio</figcaption></figure>
+      <div class="home-img">
+        <!-- להחלפה: שמים את התמונה בתיקייה images ומחליפים את השורה הבאה ב:
+             <img src="images/home.jpg" alt="Shilo Rabin"> -->
+        <div class="ph" style="width: 300px; aspect-ratio: 3 / 4;"></div>
       </div>
     </section>
 
-    <!-- עבודות -->
-    <section class="panel" id="works">
-      <h2 class="label">///Works</h2>
-
-      <!-- כל עבודה היא בלוק אחד. כדי להוסיף: מעתיקים בלוק שלם ומשנים טקסט -->
-      <!-- TODO: להשלים שנים במקום 20__ וקישורים במקום # -->
-
-      <div class="row">
-        <div class="year">20__</div>
-        <div class="title"><a href="#">Ger Zar</a></div>
-        <div class="desc">Documentary sound project made as a graduation work. 9 tracks, 21 minutes.</div>
+    <!-- Projects
+         כל עבודה היא בלוק <div class="item">. כדי להוסיף עבודה: מעתיקים בלוק שלם ומשנים טקסט.
+         נגן מוטמע: ב-Bandcamp לוחצים Share/Embed ומעתיקים את הקוד, ב-SoundCloud לוחצים Share ואז Embed.
+         מחליפים את כל השורה <div class="player">...</div> בקוד ה-iframe שקיבלת. -->
+    <section class="panel" id="projects">
+      <!-- TODO: להשלים שנה, קישורים, תמונת עטיפה ונגן -->
+      <div class="item">
+        <h2>Ger Zar</h2>
+        <div class="meta">Documentary sound project - 9 tracks, 21 minutes - 20__</div>
+        <div class="ph"></div>
+        <div class="player">Player goes here</div>
+        <p class="desc">A documentary sound project made as a graduation work.</p>
+        <a class="more" href="#">Listen</a>
       </div>
 
-      <div class="row">
-        <div class="year">20__</div>
-        <div class="title"><a href="#">Futurama</a></div>
-        <div class="desc">Sound installation with Naomi Weissberg at Musrara Mix. Four cars in Hatzer Panther broadcast radio art over a pirate radio frequency.</div>
+      <div class="item">
+        <h2>Futurama</h2>
+        <div class="meta">Sound installation with Naomi Weissberg - Musrara Mix - 20__</div>
+        <div class="ph"></div>
+        <p class="desc">Four cars in Hatzer Panther broadcast radio art over a pirate radio frequency.</p>
+        <a class="more" href="#">Details</a>
       </div>
 
-      <div class="row">
-        <div class="year">20__</div>
-        <div class="title"><a href="#">Haazanot</a></div>
-        <div class="desc">A series of listening events at Schwitz, an analog listening room in Jerusalem.</div>
+      <div class="item">
+        <h2>Haazanot</h2>
+        <div class="meta">Listening events - Schwitz, Jerusalem - 20__</div>
+        <div class="ph"></div>
+        <p class="desc">A series of listening events at Schwitz, an analog listening room in Jerusalem.</p>
+        <a class="more" href="#">Details</a>
       </div>
 
-      <div class="row">
-        <div class="year">20__</div>
-        <div class="title"><a href="#">Listening and Field Recording Workshop</a></div>
-        <div class="desc">A workshop for high school students across Israel, co-developed and led by Shila.</div>
-      </div>
-    </section>
-
-    <!-- מיקסים -->
-    <section class="panel" id="mixes">
-      <h2 class="label">///Mixes</h2>
-
-      <!-- TODO: להחליף בשמות ובקישורים אמיתיים של מיקסים (SoundCloud, Mixcloud וכו') -->
-      <div class="row">
-        <div class="year">20__</div>
-        <div class="title"><a href="#">Mix title</a></div>
-        <div class="desc">Where it was played or released, and a line about it.</div>
-      </div>
-
-      <div class="row">
-        <div class="year">20__</div>
-        <div class="title"><a href="#">Mix title</a></div>
-        <div class="desc">Where it was played or released, and a line about it.</div>
+      <div class="item">
+        <h2>Listening and Field Recording Workshop</h2>
+        <div class="meta">For high school students across Israel</div>
+        <p class="desc">A workshop co-developed and led by Shilo.</p>
       </div>
     </section>
 
-    <!-- רדיו -->
+    <!-- Radio -->
     <section class="panel" id="radio">
-      <h2 class="label">///Radio</h2>
-
-      <div class="text">
-        <!-- TODO: נוסח ראשון. להשלים שנים ופרטים -->
-        <p>
+      <div class="item">
+        <h2>Musrara Radio</h2>
+        <div class="meta">Co-founded with Naomi Weissberg - two years</div>
+        <p class="desc">
+          <!-- TODO: נוסח ראשון. להשלים שנים ופרטים -->
           Co-founded Musrara Radio with Naomi Weissberg and ran the station together for two years.
         </p>
       </div>
-
-      <!-- TODO: אפשר להוסיף כאן תוכניות או פרקים נבחרים, באותו מבנה של Works -->
     </section>
 
-    <!-- אודות -->
-    <section class="panel" id="about">
-      <h2 class="label">///About</h2>
+    <!-- Live -->
+    <section class="panel" id="live">
+      <!-- TODO: הופעות ואירועים. מבנה מוצע לכל שורה: תאריך, מקום, שם האירוע -->
+      <div class="item">
+        <h2>Event name</h2>
+        <div class="meta">Venue, city - 20__</div>
+      </div>
+    </section>
 
+    <!-- Links -->
+    <section class="panel" id="links">
+      <!-- TODO: להחליף בקישורים אמיתיים (Instagram, SoundCloud, Bandcamp וכו') -->
+      <div class="text">
+        <div class="links">
+          <a href="#">Instagram</a>
+          <a href="#">SoundCloud</a>
+          <a href="#">Bandcamp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="panel" id="about">
       <div class="text">
         <!-- TODO: זה נוסח ראשון בגוף שלישי. לשכתב בקול שלך -->
         <p>
-          Shila Rabin is a sound artist, musician, writer and DJ based in Jerusalem.
+          Shilo Rabin is a sound artist, musician, writer and DJ based in Jerusalem.
           He grew up in Harduf, an anthroposophical community in the Galilee, and graduated from the new music department at the Musrara School of Art.
         </p>
         <p>
@@ -316,27 +249,20 @@
       </div>
     </section>
 
-    <!-- יצירת קשר -->
+    <!-- Contact -->
     <section class="panel" id="contact">
-      <h2 class="label">///Contact</h2>
-
       <div class="text">
-        <!-- TODO: להחליף במייל ובקישורים אמיתיים, ולמחוק מה שלא רלוונטי -->
+        <!-- TODO: להחליף במייל האמיתי -->
         <p><a href="mailto:your@email.com">your@email.com</a></p>
-        <div class="contact-links">
-          <a href="#">Instagram</a>
-          <a href="#">Bandcamp</a>
-          <a href="#">SoundCloud</a>
-        </div>
       </div>
     </section>
 
   </main>
 </div>
 
-<footer>© 2026 Shila Rabin</footer>
+<footer>© 2026 Shilo Rabin</footer>
 
-<!-- מציג חלק אחד בכל פעם, לפי הכפתור שנלחץ. אין צורך לשנות כלום כאן כשמוסיפים כפתור, כל עוד ה-id של החלק זהה ל-href -->
+<!-- מציג חלק אחד בכל פעם, לפי הפריט שנלחץ. כשמוסיפים פריט לתפריט, ה-id של החלק צריך להיות זהה ל-href -->
 <script>
   (function () {
     var panels = document.querySelectorAll('.panel');
