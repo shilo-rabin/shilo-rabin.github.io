@@ -7,7 +7,6 @@
   <!-- אם JavaScript עובד, הדף מציג חלק אחד בכל פעם. אם לא, כל החלקים מוצגים ברצף -->
   <script>document.documentElement.classList.add('js');</script>
 
-  <!-- TODO: לאשר איות של השם. הוא מופיע בתפריט, בכותרת ובפוטר -->
   <title>Shilo Rabin</title>
   <meta name="description" content="Shilo Rabin. Sound artist, musician, writer and DJ based in Jerusalem.">
   <meta property="og:title" content="Shilo Rabin">
@@ -16,19 +15,21 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
     /* ---------- צבעים ומידות. משנים כאן וכל האתר משתנה ---------- */
     :root {
       --bg: #ffffff;
-      --text: #111111;
-      --muted: #9a9a9a;      /* הכפתור הפעיל ותיאורים משניים */
-      --accent: #e5301b;     /* אדום: השם ומעבר עכבר */
-      --line: #e2e2e2;
-      --gutter: 3.2vw;       /* שוליים בצדדים, כמו ב-KMRU */
-      --side: 38.5vw;        /* התוכן מתחיל כאן, כמו ב-KMRU */
-      --fs: 16.5px;          /* גודל הטקסט. משנים כאן אם צריך גדול או קטן יותר */
+      --text: #000000;
+      --muted: #666666;      /* שורות משניות מתחת לשמות */
+      --active: #8a8a8a;     /* הפריט הפעיל בתפריט */
+      --accent: #000000;     /* צבע השם. כדי להחזיר אדום: #e5301b */
+      --line: #d9d9d9;
+      --edge: 14px;          /* שוליים בצדדים */
+      --nav: 168px;          /* רוחב התפריט */
+      --fs: 13.35px;         /* גודל הטקסט */
+      --fs-small: 10.35px;   /* גודל השורות מתחת לשמות */
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,215 +37,260 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Karla', system-ui, sans-serif;
+      font-family: 'IBM Plex Mono', 'Courier New', monospace;
       font-weight: 400;
       font-size: var(--fs);
-      line-height: 1.3;
+      line-height: 20px;
     }
 
     a { color: inherit; text-decoration: none; }
-    a:hover { color: var(--accent); }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
-    /* ---------- מבנה: תפריט משמאל, תוכן מימין ---------- */
-    .layout {
-      display: grid;
-      grid-template-columns: var(--side) 1fr;
-      min-height: 100vh;
-    }
+    .wrap { margin: 0 var(--edge); }
 
-    /* ---------- התפריט בצד שמאל ---------- */
-    .side {
-      position: sticky;
-      top: 0;
-      align-self: start;
-      height: 100vh;
-      overflow-y: auto;
-      padding: 56px var(--gutter) 32px;
+    /* ---------- הכותרת העליונה והקו מתחתיה ---------- */
+    header {
+      height: 151px;
+      padding-top: 22px;
+      border-bottom: 1px solid var(--line);
     }
-    .side .name {
-      display: block;
-      font-family: 'Karla', system-ui, sans-serif;
+    header .name {
+      display: inline-block;
       font-weight: 400;
-      font-size: 31px;
-      line-height: 1.1;
+      font-size: 22px;
+      line-height: 1.2;
       color: var(--accent);
     }
-    .side .name:hover { color: var(--text); }
-    .side .tag {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.4;
+    header .name:hover { text-decoration: none; }
+
+    /* ---------- מבנה: תפריט משמאל, תוכן מימין ---------- */
+    .cols {
+      display: grid;
+      grid-template-columns: var(--nav) 1fr;
+      column-gap: 17.6px;
+      padding: 27.5px 0 80px;
     }
 
-    /* הרשימה. כדי להוסיף פריט: מעתיקים שורת <a> ומשנים את הטקסט ואת ה-href */
-    .side nav { margin-top: 67px; }
-    .side nav a { display: block; padding: 1px 0; }
-    .side nav a.on { color: var(--muted); }   /* הפריט הפעיל נצבע באפור */
-    .side nav .gap { height: 28px; }
+    /* התפריט. כדי להוסיף פריט: מעתיקים שורת <a> ומשנים את הטקסט ואת ה-href */
+    nav a {
+      display: block;
+      padding: 4px 0;
+      letter-spacing: 0.01em;
+    }
+    nav a:hover { text-decoration: none; color: var(--active); }
+    nav a.on { color: var(--active); }
+    nav .gap { height: 14px; }
 
-    /* ---------- אזור התוכן ---------- */
-    main { padding: 60px var(--gutter) 80px 0; min-width: 0; }
+    /* ---------- התוכן ---------- */
+    main { min-width: 0; }
     .js .panel { display: none; }
     .js .panel.on { display: block; }
-    .panel { max-width: 720px; }
-    .panel + .panel { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 48px; }
+    .panel + .panel { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 40px; }
     .js .panel + .panel { border-top: none; margin-top: 0; padding-top: 0; }
 
-
-    /* ---------- עבודה אחת ---------- */
-    .item { margin-bottom: 72px; }
-    .item h2 { font-weight: 500; font-size: var(--fs); }
-    .item .meta { font-weight: 500; font-size: var(--fs); }
-    .item .cover { display: block; margin-top: 16px; width: 100%; max-width: 280px; height: auto; }
-
-    /* מקום לנגן מוטמע. ראו ההוראות בהערה בתוך כל עבודה */
-    .player {
-      margin-top: 16px;
-      border: 1px solid var(--line);
-      padding: 14px 16px;
-      color: var(--muted);
-      font-size: 13px;
-      max-width: 520px;
+    /* ---------- רשת של עבודות ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px 14px;
     }
-    .player iframe { display: block; width: 100%; border: 0; }
-
-    .item p.desc { margin-top: 16px; max-width: 560px; }
-    .item .more { display: inline-block; margin-top: 10px; text-decoration: underline; text-underline-offset: 3px; }
+    .tile { display: block; }
+    .tile:hover { text-decoration: none; }
+    .tile img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; margin-bottom: 8px; }
+    .tile .no, .tile .ti, .tile .de { display: block; font-size: var(--fs-small); line-height: 15px; }
+    .tile .no { color: var(--muted); }
+    .tile .de { margin-top: 6px; }
+    .tile:hover .ti { text-decoration: underline; text-underline-offset: 3px; }
 
     /* ---------- טקסטים ---------- */
-    .text p { max-width: 560px; margin-bottom: 1.2em; }
-    .text .links { display: flex; flex-direction: column; margin-top: 8px; }
+    .text { max-width: 560px; }
+    .text p { margin-bottom: 1.2em; }
+    .text .small { color: var(--muted); font-size: var(--fs-small); line-height: 15px; display: block; }
+    .text .row { margin-bottom: 1.4em; }
+    .text .links a { display: block; }
+    .text a.u { text-decoration: underline; text-underline-offset: 3px; }
+    .text .small { margin-bottom: 20px; }
+    .text .title { margin-bottom: 1.2em; }
+    .player { max-width: 560px; margin-top: 24px; }
+    .player iframe { display: block; width: 100%; border: 0; }
 
-    footer { padding: 0 var(--gutter) 40px; color: var(--muted); font-size: 13px; }
+    footer { margin: 0 var(--edge); padding: 0 0 32px; color: var(--muted); font-size: var(--fs-small); }
 
-    /* ---------- טלפון: התפריט עובר לראש העמוד ---------- */
+    /* ---------- מסך צר: התפריט נשאר משמאל, רק מצטמצם ---------- */
     @media (max-width: 760px) {
-      :root { --gutter: 20px; }
-      .layout { grid-template-columns: 1fr; }
-      .side { position: static; height: auto; padding: 28px var(--gutter) 8px; }
-      .side nav { margin-top: 24px; }
-      main { padding: 16px var(--gutter) 80px; }
+      :root { --nav: 96px; }
+      header { height: 96px; }
+      .cols { column-gap: 12px; padding-top: 20px; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
     }
   </style>
 </head>
 
 <body>
-<div class="layout">
+<div class="wrap">
 
-  <!-- ===== התפריט בצד שמאל ===== -->
-  <aside class="side">
+  <!-- ===== הכותרת ===== -->
+  <header>
     <a class="name" href="#home">Shilo Rabin</a>
+  </header>
 
+  <div class="cols">
+
+    <!-- ===== התפריט בצד שמאל ===== -->
     <nav>
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#radio">Radio</a>
-      <a href="#live">Live</a>
-      <a href="#contact">Contact</a>
-      <a href="#links">Links</a>
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#radio">radio</a>
+      <a href="#live">live</a>
+
+      <div class="gap"></div>
+
+      <a href="#contact">contact</a>
+      <a href="#links">links</a>
     </nav>
-  </aside>
 
-  <!-- ===== התוכן ===== -->
-  <main>
+    <!-- ===== התוכן ===== -->
+    <main>
 
-    <!-- דף הבית -->
-    <section class="panel" id="home"></section>
+      <!-- דף הבית -->
+      <section class="panel" id="home"></section>
 
-    <!-- Projects
-         כל עבודה היא בלוק <div class="item">. כדי להוסיף עבודה: מעתיקים בלוק שלם ומשנים טקסט.
-         נגן מוטמע: ב-Bandcamp לוחצים Share/Embed ומעתיקים את הקוד, ב-SoundCloud לוחצים Share ואז Embed.
-         מחליפים את כל השורה <div class="player">...</div> בקוד ה-iframe שקיבלת. -->
-    <section class="panel" id="projects">
-      <!-- TODO: להשלים שנה, קישורים, תמונת עטיפה ונגן -->
-      <div class="item">
-        <h2>Ger Zar</h2>
-        <div class="meta">Documentary sound project - 9 tracks, 21 minutes - 20__</div>
-        <div class="player">Player goes here</div>
-        <p class="desc">A documentary sound project made as a graduation work.</p>
-        <a class="more" href="#">Listen</a>
-      </div>
+      <!-- Projects
+           כל עבודה היא בלוק <a class="tile">. כדי להוסיף עבודה: מעתיקים בלוק שלם ומשנים טקסט.
+           כדי להוסיף תמונת עטיפה: שמים את הקובץ בתיקייה images (שמות באנגלית, בלי רווחים)
+           ומוסיפים בתוך הבלוק, לפני השורה הראשונה: <img src="images/name.jpg" alt="">
+           התמונה תתמלא אוטומטית בריבוע, כמו ב-Sähkö.
+           TODO: להשלים שנים וקישורים במקום 20__ ו-# -->
+      <section class="panel" id="projects">
+        <div class="grid">
 
-      <div class="item">
-        <h2>Futurama</h2>
-        <div class="meta">Sound installation with Naomi Weissberg - Musrara Mix - 20__</div>
-        <p class="desc">Four cars in Hatzer Panther broadcast radio art over a pirate radio frequency.</p>
-        <a class="more" href="#">Details</a>
-      </div>
+          <a class="tile" href="#">
+            <span class="no">Documentary sound project, 9 tracks, 21 minutes, 20__</span>
+            <span class="ti">Ger Zar</span>
+            <span class="de">A documentary sound project made as a graduation work.</span>
+          </a>
 
-      <div class="item">
-        <h2>Haazanot</h2>
-        <div class="meta">Listening events - Schwitz, Jerusalem - 20__</div>
-        <p class="desc">A series of listening events at Schwitz, an analog listening room in Jerusalem.</p>
-        <a class="more" href="#">Details</a>
-      </div>
+          <a class="tile" href="#">
+            <span class="no">Sound installation with Naomi Weissberg, Musrara Mix, 20__</span>
+            <span class="ti">Futurama</span>
+            <span class="de">Four cars in Hatzer Panther broadcast radio art over a pirate radio frequency.</span>
+          </a>
 
-      <div class="item">
-        <h2>Listening and Field Recording Workshop</h2>
-        <div class="meta">For high school students across Israel</div>
-        <p class="desc">A workshop co-developed and led by Shilo.</p>
-      </div>
-    </section>
+          <a class="tile" href="#">
+            <span class="no">Listening events, Schwitz, Jerusalem, 20__</span>
+            <span class="ti">Haazanot</span>
+            <span class="de">A series of listening events at Schwitz, an analog listening room in Jerusalem.</span>
+          </a>
 
-    <!-- Radio -->
-    <section class="panel" id="radio">
-      <div class="item">
-        <h2>Musrara Radio</h2>
-        <div class="meta">Co-founded with Naomi Weissberg - two years</div>
-        <p class="desc">
-          <!-- TODO: נוסח ראשון. להשלים שנים ופרטים -->
-          Co-founded Musrara Radio with Naomi Weissberg and ran the station together for two years.
-        </p>
-      </div>
-    </section>
+          <a class="tile" href="#">
+            <span class="no">For high school students across Israel</span>
+            <span class="ti">Listening and Field Recording Workshop</span>
+            <span class="de">A workshop co-developed and led by Shilo.</span>
+          </a>
 
-    <!-- Live -->
-    <section class="panel" id="live">
-      <!-- TODO: הופעות ואירועים. מבנה מוצע לכל שורה: תאריך, מקום, שם האירוע -->
-      <div class="item">
-        <h2>Event name</h2>
-        <div class="meta">Venue, city - 20__</div>
-      </div>
-    </section>
-
-    <!-- Links -->
-    <section class="panel" id="links">
-      <!-- TODO: להחליף בקישורים אמיתיים (Instagram, SoundCloud, Bandcamp וכו') -->
-      <div class="text">
-        <div class="links">
-          <a href="#">Instagram</a>
-          <a href="#">SoundCloud</a>
-          <a href="#">Bandcamp</a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- About -->
-    <section class="panel" id="about">
-      <div class="text">
-        <!-- TODO: זה נוסח ראשון בגוף שלישי. לשכתב בקול שלך -->
-        <p>
-          Shilo Rabin is a sound artist, musician, writer and DJ based in Jerusalem.
-          He grew up in Harduf, an anthroposophical community in the Galilee, and graduated from the new music department at the Musrara School of Art.
-        </p>
-        <p>
-          He performs solo and in a duo with Naomi Weissberg, with whom he co-founded Musrara Radio.
-          He composes film scores, has served as musical director of the Jerusalem Film Festival, and leads a listening and field recording workshop for high school students.
-        </p>
-      </div>
-    </section>
+      <!-- Radio -->
+      <section class="panel" id="radio">
+        <div class="text">
+          <p class="title">Shonot / Radio Musrara</p>
+          <p>
+            Out of wandering through digital spaces, a character was born, and all her attempts to capture what floats up and stands before her came to nothing.
+          </p>
+          <p>
+            She brings that same wandering up out of the void by the method of sorting stamps: whatever finds no exact place goes into the "Miscellaneous" folder.
+          </p>
+        </div>
 
-    <!-- Contact -->
-    <section class="panel" id="contact">
-      <div class="text">
-        <!-- TODO: להחליף במייל האמיתי -->
-        <p><a href="mailto:your@email.com">your@email.com</a></p>
-      </div>
-    </section>
+        <!-- עשרת הפרקים, לפי הסדר. כל נגן הוא בלוק <div class="player">. כדי לשנות קישור: מחליפים את החלק שאחרי url= -->
+        <div class="player">
+          <iframe title="Shonot, episode 1" height="166" scrolling="no" allow="autoplay" loading="lazy"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fradiomusrara%2Fshilo-rabin-shonot-o1&amp;color=%23000000&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+        </div>
+        <div class="player">
+          <iframe title="Shonot, episode 2" height="166" scrolling="no" allow="autoplay" loading="lazy"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fradiomusrara%2Fshilo-rabin-shonot-02&amp;color=%23000000&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+        </div>
+        <div class="player">
+          <iframe title="Shonot, episode 3" height="166" scrolling="no" allow="autoplay" loading="lazy"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fradiomusrara%2Fshilo-rabin-shonot-03&amp;color=%23000000&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+        </div>
+        <div class="player">
+          <iframe title="Shonot, episode 4" height="166" scrolling="no" allow="autoplay" loading="lazy"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fradiomusrara%2Fshilo-rabin-shonot-04&amp;color=%23000000&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+        </div>
+        <div class="player">
+          <iframe title="Shonot, episode 5" height="166" scrolling="no" allow="autoplay" loading="lazy"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fradiomusrara%2Fshilo-rabin-shonot-05&amp;color=%23000000&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+        </div>
+        <div class="player">
+          <iframe title="Shonot, episode 6" height="166" scrolling="no" allow="autoplay" loading="lazy"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fradiomusrara%2Fshilo-rabin-shonot-06&amp;color=%23000000&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+        </div>
+        <div class="player">
+          <iframe title="Shonot, episode 7" height="166" scrolling="no" allow="autoplay" loading="lazy"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fradiomusrara%2Fshilo-rabin-shonot-07&amp;color=%23000000&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+        </div>
+        <div class="player">
+          <iframe title="Shonot, episode 8" height="166" scrolling="no" allow="autoplay" loading="lazy"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fradiomusrara%2Fshilo-rabin-shonot-08&amp;color=%23000000&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+        </div>
+        <div class="player">
+          <iframe title="Shonot, episode 9" height="166" scrolling="no" allow="autoplay" loading="lazy"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fradiomusrara%2Fshilo-rabin-shonot-0-9&amp;color=%23000000&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+        </div>
+        <div class="player">
+          <iframe title="Shonot, episode 10" height="166" scrolling="no" allow="autoplay" loading="lazy"
+            src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fradiomusrara%2Fshilo-rabin-shonot-0-10&amp;color=%23000000&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
+        </div>
+      </section>
 
-  </main>
+      <!-- Live -->
+      <section class="panel" id="live">
+        <div class="text">
+          <!-- TODO: הופעות ואירועים. כל שורה: מקום ושנה, ומתחתיה שם האירוע -->
+          <div class="row">
+            <span class="small">Venue, city, 20__</span>
+            Event name
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="panel" id="about">
+        <div class="text">
+          <p>
+            Shilo Rabin is a sound artist, writer, composer, and DJ, focusing on field recording practices, radio art and electronic studio work.
+          </p>
+          <p>
+            He graduated from the New Music Department at the Musrara School of Art.
+          </p>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="panel" id="contact">
+        <div class="text">
+          <p>shilo210@gmail.com</p>
+        </div>
+      </section>
+
+      <!-- Links -->
+      <section class="panel" id="links">
+        <div class="text">
+          <div class="links">
+            <a class="u" href="https://shilorabin.bandcamp.com/album/ger-zar" target="_blank" rel="noopener">Bandcamp</a>
+            <a class="u" href="https://www.instagram.com/shilo_rabin/" target="_blank" rel="noopener">Instagram</a>
+            <a class="u" href="https://soundcloud.com/shilo-rabin" target="_blank" rel="noopener">SoundCloud</a>
+            <a class="u" href="https://www.youtube.com/watch?v=llaQpu3scm4&amp;t=0s" target="_blank" rel="noopener">YouTube</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
 </div>
 
 <footer>© 2026 Shilo Rabin</footer>
@@ -253,7 +299,7 @@
 <script>
   (function () {
     var panels = document.querySelectorAll('.panel');
-    var links = document.querySelectorAll('.side nav a');
+    var links = document.querySelectorAll('nav a');
 
     /* מונע מהדפדפן לגלול אל החלק עצמו כשנכנסים ישירות לקישור. ה-id עובר לשם אחר */
     panels.forEach(function (p) {
