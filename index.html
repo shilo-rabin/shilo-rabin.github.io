@@ -26,8 +26,9 @@
       --muted: #9a9a9a;      /* הכפתור הפעיל ותיאורים משניים */
       --accent: #e5301b;     /* אדום: השם ומעבר עכבר */
       --line: #e2e2e2;
-      --gutter: 28px;
-      --side: 250px;         /* רוחב התפריט בצד שמאל */
+      --gutter: 3.2vw;       /* שוליים בצדדים, כמו ב-KMRU */
+      --side: 38.5vw;        /* התוכן מתחיל כאן, כמו ב-KMRU */
+      --fs: 16.5px;          /* גודל הטקסט. משנים כאן אם צריך גדול או קטן יותר */
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,8 +38,8 @@
       color: var(--text);
       font-family: 'Karla', system-ui, sans-serif;
       font-weight: 400;
-      font-size: 15px;
-      line-height: 1.55;
+      font-size: var(--fs);
+      line-height: 1.3;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -59,7 +60,7 @@
       align-self: start;
       height: 100vh;
       overflow-y: auto;
-      padding: 32px var(--gutter);
+      padding: 56px var(--gutter) 32px;
     }
     .side .name {
       display: block;
@@ -78,29 +79,25 @@
     }
 
     /* הרשימה. כדי להוסיף פריט: מעתיקים שורת <a> ומשנים את הטקסט ואת ה-href */
-    .side nav { margin-top: 48px; }
+    .side nav { margin-top: 67px; }
     .side nav a { display: block; padding: 1px 0; }
     .side nav a.on { color: var(--muted); }   /* הפריט הפעיל נצבע באפור */
     .side nav .gap { height: 28px; }
 
     /* ---------- אזור התוכן ---------- */
-    main { padding: 32px var(--gutter) 80px; min-width: 0; }
+    main { padding: 60px var(--gutter) 80px 0; min-width: 0; }
     .js .panel { display: none; }
     .js .panel.on { display: block; }
     .panel { max-width: 720px; }
     .panel + .panel { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 48px; }
     .js .panel + .panel { border-top: none; margin-top: 0; padding-top: 0; }
 
-    /* ---------- דף הבית: תמונה אחת ---------- */
-    .home-img { margin-top: 40px; }
-    .home-img img { display: block; width: 300px; max-width: 100%; height: auto; }
 
     /* ---------- עבודה אחת ---------- */
     .item { margin-bottom: 72px; }
-    .item h2 { font-weight: 500; font-size: 15px; }
-    .item .meta { font-weight: 500; font-size: 15px; }
+    .item h2 { font-weight: 500; font-size: var(--fs); }
+    .item .meta { font-weight: 500; font-size: var(--fs); }
     .item .cover { display: block; margin-top: 16px; width: 100%; max-width: 280px; height: auto; }
-    .ph { background: #ececec; width: 280px; max-width: 100%; aspect-ratio: 1 / 1; margin-top: 16px; }
 
     /* מקום לנגן מוטמע. ראו ההוראות בהערה בתוך כל עבודה */
     .player {
@@ -124,12 +121,11 @@
 
     /* ---------- טלפון: התפריט עובר לראש העמוד ---------- */
     @media (max-width: 760px) {
+      :root { --gutter: 20px; }
       .layout { grid-template-columns: 1fr; }
-      .side { position: static; height: auto; padding-bottom: 8px; }
+      .side { position: static; height: auto; padding: 28px var(--gutter) 8px; }
       .side nav { margin-top: 24px; }
-      main { padding-top: 16px; }
-      .home-img { margin-top: 16px; }
-      .ph { width: 100%; }
+      main { padding: 16px var(--gutter) 80px; }
     }
   </style>
 </head>
@@ -139,7 +135,7 @@
 
   <!-- ===== התפריט בצד שמאל ===== -->
   <aside class="side">
-    <a class="name" href="#home">Shilo<br>Rabin</a>
+    <a class="name" href="#home">Shilo Rabin</a>
 
     <nav>
       <a href="#about">About</a>
@@ -154,14 +150,8 @@
   <!-- ===== התוכן ===== -->
   <main>
 
-    <!-- דף הבית: תמונה אחת. כדי להחליף את המקום השמור בתמונה: ראו ההוראה למטה -->
-    <section class="panel" id="home">
-      <div class="home-img">
-        <!-- להחלפה: שמים את התמונה בתיקייה images ומחליפים את השורה הבאה ב:
-             <img src="images/home.jpg" alt="Shilo Rabin"> -->
-        <div class="ph" style="width: 300px; aspect-ratio: 3 / 4;"></div>
-      </div>
-    </section>
+    <!-- דף הבית -->
+    <section class="panel" id="home"></section>
 
     <!-- Projects
          כל עבודה היא בלוק <div class="item">. כדי להוסיף עבודה: מעתיקים בלוק שלם ומשנים טקסט.
@@ -172,7 +162,6 @@
       <div class="item">
         <h2>Ger Zar</h2>
         <div class="meta">Documentary sound project - 9 tracks, 21 minutes - 20__</div>
-        <div class="ph"></div>
         <div class="player">Player goes here</div>
         <p class="desc">A documentary sound project made as a graduation work.</p>
         <a class="more" href="#">Listen</a>
@@ -181,7 +170,6 @@
       <div class="item">
         <h2>Futurama</h2>
         <div class="meta">Sound installation with Naomi Weissberg - Musrara Mix - 20__</div>
-        <div class="ph"></div>
         <p class="desc">Four cars in Hatzer Panther broadcast radio art over a pirate radio frequency.</p>
         <a class="more" href="#">Details</a>
       </div>
@@ -189,7 +177,6 @@
       <div class="item">
         <h2>Haazanot</h2>
         <div class="meta">Listening events - Schwitz, Jerusalem - 20__</div>
-        <div class="ph"></div>
         <p class="desc">A series of listening events at Schwitz, an analog listening room in Jerusalem.</p>
         <a class="more" href="#">Details</a>
       </div>
