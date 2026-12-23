@@ -44,7 +44,7 @@
     }
 
     a { color: inherit; text-decoration: none; }
-    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    a:hover { text-decoration: none; }
     a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
     .wrap { margin: 0 var(--edge); }
@@ -109,15 +109,16 @@
     .text .small { color: var(--muted); font-size: var(--fs-small); line-height: 15px; display: block; }
     .text .row { margin-bottom: 1.4em; }
     .text .links a { display: block; }
-    .text a.u { text-decoration: underline; text-underline-offset: 3px; }
+    [data-panel="projects"] .links { margin-bottom: 1.2em; }
+    .text .links a:hover { color: var(--active); }
     .text .small { margin-bottom: 20px; }
     .text .title { margin-bottom: 1.2em; }
+    .text .cover { display: block; width: 100%; max-width: 400px; height: auto; margin-bottom: 1.2em; }   /* גודל התמונה: max-width */
+    [data-panel="projects"] .title { margin-bottom: 40px; }   /* רווח בין פרויקטים */
     .player { max-width: 560px; margin-top: 24px; }
     .player iframe { display: block; width: 100%; border: 0; }
     .player .ptitle { margin-bottom: 8px; }
     #live .player:first-child, [data-panel="live"] .player:first-child { margin-top: 0; }
-
-    footer { margin: 0 var(--edge); padding: 0 0 32px; color: var(--muted); font-size: var(--fs-small); }
 
     /* ---------- מסך צר: התפריט נשאר משמאל, רק מצטמצם ---------- */
     @media (max-width: 760px) {
@@ -165,32 +166,35 @@
            התמונה תתמלא אוטומטית בריבוע, כמו ב-Sähkö.
            TODO: להשלים שנים וקישורים במקום 20__ ו-# -->
       <section class="panel" id="projects">
-        <div class="grid">
-
-          <a class="tile" href="#">
-            <span class="no">Documentary sound project, 9 tracks, 21 minutes, 20__</span>
-            <span class="ti">Ger Zar</span>
-            <span class="de">A documentary sound project made as a graduation work.</span>
-          </a>
-
-          <a class="tile" href="#">
-            <span class="no">Sound installation with Naomi Weissberg, Musrara Mix, 20__</span>
-            <span class="ti">Futurama</span>
-            <span class="de">Four cars in Hatzer Panther broadcast radio art over a pirate radio frequency.</span>
-          </a>
-
-          <a class="tile" href="#">
-            <span class="no">Listening events, Schwitz, Jerusalem, 20__</span>
-            <span class="ti">Haazanot</span>
-            <span class="de">A series of listening events at Schwitz, an analog listening room in Jerusalem.</span>
-          </a>
-
-          <a class="tile" href="#">
-            <span class="no">For high school students across Israel</span>
-            <span class="ti">Listening and Field Recording Workshop</span>
-            <span class="de">A workshop co-developed and led by Shilo.</span>
-          </a>
-
+        <div class="text">
+          <p class="title">Futurama / Installation / Musrara Mix 2026</p>
+          <p class="title">
+            The Sun Also Forgets<br>
+            A film by Shirley Neeman<br>
+            Original score by Naomi W. and Shilo Rabin<br>
+            Screening: Haifa International Film Festival (Winner, Best Animated Short Film)
+          </p>
+          <p>
+            Ger Zar<br>
+            A documentary sound work
+          </p>
+          <p>
+            A multi-voiced piece born from a year of recordings and writing amid the climate of Israel/Palestine, 2026. Its raw material is encounters with strangers and acquaintances, movement through public space, and personal poetics - converging into a collage of 9 documentary, poetic, and instrumental fragments that touch on questions of mythology, generational inheritance, and a socio-political heatwave that keeps breaking temperature records.
+          </p>
+          <img class="cover" src="ger-zar.jpg" alt="Ger Zar cover" width="1200" height="1200">
+          <div class="links">
+            <a href="https://shilorabin.bandcamp.com/album/ger-zar" target="_blank" rel="noopener">Bandcamp</a>
+            <a href="https://www.youtube.com/watch?v=llaQpu3scm4&amp;t=0s" target="_blank" rel="noopener">YouTube</a>
+          </div>
+          <p class="title">
+            Written, composed, recorded, and produced by Shilo Rabin<br>
+            Mix: Shilo Rabin<br>
+            Master: Avi Elbaz<br>
+            Artistic direction: Daniel Kiczales<br>
+            Cover photo by Naomi Weisselberg<br>
+            Design by Aviv Souter<br><br>
+            Released July 8, 2026
+          </p>
         </div>
       </section>
 
@@ -198,12 +202,6 @@
       <section class="panel" id="radio">
         <div class="text">
           <p class="title">Shonot / Radio Musrara</p>
-          <p>
-            Out of wandering through digital spaces, a character was born, and all its attempts to capture what floats up and stands before it came to nothing.
-          </p>
-          <p>
-            It brings that same wandering up out of the void by the method of sorting stamps: whatever finds no exact place goes into the "Miscellaneous" folder.
-          </p>
         </div>
 
         <!-- עשרת הפרקים, לפי הסדר. כל נגן הוא בלוק <div class="player">. כדי לשנות קישור: מחליפים את החלק שאחרי url= -->
@@ -296,10 +294,10 @@
       <section class="panel" id="links">
         <div class="text">
           <div class="links">
-            <a class="u" href="https://shilorabin.bandcamp.com/album/ger-zar" target="_blank" rel="noopener">Bandcamp</a>
-            <a class="u" href="https://www.instagram.com/shilo_rabin/" target="_blank" rel="noopener">Instagram</a>
-            <a class="u" href="https://soundcloud.com/shilo-rabin" target="_blank" rel="noopener">SoundCloud</a>
-            <a class="u" href="https://www.youtube.com/watch?v=llaQpu3scm4&amp;t=0s" target="_blank" rel="noopener">YouTube</a>
+            <a href="https://shilorabin.bandcamp.com/album/ger-zar" target="_blank" rel="noopener">Bandcamp</a>
+            <a href="https://www.instagram.com/shilo_rabin/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://soundcloud.com/shilo-rabin" target="_blank" rel="noopener">SoundCloud</a>
+            <a href="https://www.youtube.com/watch?v=llaQpu3scm4&amp;t=0s" target="_blank" rel="noopener">YouTube</a>
           </div>
         </div>
       </section>
@@ -307,8 +305,6 @@
     </main>
   </div>
 </div>
-
-<footer>© 2026 Shilo Rabin</footer>
 
 <!-- מציג חלק אחד בכל פעם, לפי הפריט שנלחץ. כשמוסיפים פריט לתפריט, ה-id של החלק צריך להיות זהה ל-href -->
 <script>
