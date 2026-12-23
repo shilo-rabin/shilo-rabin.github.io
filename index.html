@@ -135,7 +135,7 @@
 
   <!-- ===== הכותרת ===== -->
   <header>
-    <a class="name" href="#home">Shilo Rabin</a>
+    <a class="name" href="./">Shilo Rabin</a>
   </header>
 
   <div class="cols">
@@ -170,7 +170,7 @@
           <p class="title">Futurama / Installation / Musrara Mix 2026</p>
           <p class="title">
             The Sun Also Forgets<br>
-            A film by Shirley Neeman<br>
+            A film by Shirley Neeman, 2026<br>
             Original score by Naomi W. and Shilo Rabin<br>
             Screening: Haifa International Film Festival (Winner, Best Animated Short Film)
           </p>
@@ -337,6 +337,15 @@
     }
 
     window.addEventListener('hashchange', show);
+
+    /* לחיצה על השם מחזירה לדף הבית עם כתובת נקייה, בלי תוספת אחרי הסימן # */
+    document.querySelector('.name').addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      history.pushState(null, '', location.pathname);
+      show();
+    });
+
     show();
   })();
 </script>
