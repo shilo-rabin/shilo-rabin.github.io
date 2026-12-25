@@ -103,12 +103,16 @@
     .tile .de { margin-top: 6px; }
     .tile:hover .ti { text-decoration: underline; text-underline-offset: 3px; }
 
+    /* ---------- תמונה בעמוד הבית. גודל: max-height ---------- */
+    .home-img { display: block; margin: 0 auto; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 265px); }
+
     /* ---------- טקסטים ---------- */
     .text { max-width: 560px; }
     .text p { margin-bottom: 1.2em; }
     .text .small { color: var(--muted); font-size: var(--fs-small); line-height: 15px; display: block; }
     .text .row { margin-bottom: 1.4em; }
     .text .links a { display: block; }
+    .text .links a::after { content: ' \2197\FE0E'; }   /* חץ קטן אחרי כל קישור. למחיקה: מוחקים את השורה הזו */
     [data-panel="projects"] .links { margin-bottom: 1.2em; }
     .text .links a:hover { color: var(--active); }
     .text .small { margin-bottom: 20px; }
@@ -157,7 +161,9 @@
     <main>
 
       <!-- דף הבית -->
-      <section class="panel" id="home"></section>
+      <section class="panel" id="home">
+        <img class="home-img" src="home.jpg" alt="Drawing in red pencil" width="1266" height="1795">
+      </section>
 
       <!-- Projects
            כל עבודה היא בלוק <a class="tile">. כדי להוסיף עבודה: מעתיקים בלוק שלם ומשנים טקסט.
@@ -167,7 +173,13 @@
            TODO: להשלים שנים וקישורים במקום 20__ ו-# -->
       <section class="panel" id="projects">
         <div class="text">
-          <p class="title">Futurama / Installation / Musrara Mix 2026</p>
+          <p>Futurama / Installation / Musrara Mix 2026</p>
+          <p>
+            Four cars are parked in the rear courtyard of Canada House. The audience is invited to get in, take a seat, and listen to an original radio art work broadcast on FM to the car's radio.
+          </p>
+          <p class="title">
+            The four works, by Naomi Weisselberg, Shilo Rabin, Tai Rona, and Latifa Punk, set out to test the limits of radio as a medium and to look at the Israeli reality of 2026 with curiosity, partnership, and compassion. The installation is named after Futurama, the General Motors pavilion at the 1939 World's Fair, where visitors were invited to imagine the world of the future. Here, the cars are not going anywhere. The audience sits inside them, listens, and tries, from within the present, to imagine the possibilities of a different future.
+          </p>
           <p class="title">
             The Sun Also Forgets<br>
             A film by Shirley Neeman, 2026<br>
@@ -198,7 +210,8 @@
           <p>
             The Third Thing<br>
             A film by Ore Cherbelis Hod, 2022<br>
-            Original score by Shilo Rabin
+            Original score by Shilo Rabin<br>
+            Screening: Finale, School of Visual Theatre
           </p>
           <img class="cover" src="the-third-thing.jpg" alt="The Third Thing" width="1200" height="1200">
           <div class="links">
